@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "nuxt-ipx-cache-playground",
+  "type": "module",
+  "scripts": {
+    "dev": "nuxi dev",
+    "build": "nuxi build",
+    "generate": "nuxi generate"
+  },
+  "dependencies": {
+    "nuxt": "~4.4.8",
+    "@nuxt/image": "~2.0.0"
+  }
+}

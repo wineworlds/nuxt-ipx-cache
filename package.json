@@ -1,0 +1,99 @@
+{
+  "name": "@wineworlds/nuxt-ipx-cache",
+  "version": "0.0.0",
+  "description": "Disk cache with load limits in front of the IPX handler of @nuxt/image (single-flight, queue, 503/504, scheduled cleanup).",
+  "author": {
+    "name": "Kubilay Melnikov",
+    "url": "https://wineworlds.de"
+  },
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wineworlds/nuxt-ipx-cache.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wineworlds/nuxt-ipx-cache/issues"
+  },
+  "homepage": "https://github.com/wineworlds/nuxt-ipx-cache#readme",
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "nuxt-image",
+    "ipx",
+    "image",
+    "cache",
+    "sharp"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    }
+  },
+  "main": "./dist/module.mjs",
+  "typesVersions": {
+    "*": {
+      ".": [
+        "./dist/types.d.mts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "prepack": "nuxt-module-build build",
+    "dev": "nuxi dev playground",
+    "dev:build": "nuxi build playground",
+    "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
+    "release": "npm run lint && npm run test && npm run prepack && changelogen --release && npm publish && git push --follow-tags",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:types": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.4.2",
+    "defu": "^6.1.4"
+  },
+  "peerDependencies": {
+    "@nuxt/image": ">=2.0.0 <2.2.0",
+    "h3": "^1.15.0",
+    "nuxt": "^4.4.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint-config": "^1.17.0",
+    "@nuxt/image": "~2.0.0",
+    "@nuxt/module-builder": "^1.0.4",
+    "@nuxt/schema": "^4.4.8",
+    "@nuxt/test-utils": "^4.4.0",
+    "@types/node": "^22.10.0",
+    "changelogen": "^0.6.2",
+    "eslint": "^9.38.0",
+    "h3": "^1.15.11",
+    "ipx": "~3.1.1",
+    "nitropack": "^2.13.3",
+    "nuxt": "~4.4.8",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.5",
+    "vue-tsc": "^3.1.2"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "pnpm": {
+    "overrides": {
+      "@nuxt/kit": "~4.4.8",
+      "@nuxt/schema": "~4.4.8"
+    },
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@parcel/watcher"
+    ]
+  }
+}
