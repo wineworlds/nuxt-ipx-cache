@@ -1,6 +1,6 @@
 {
   "name": "@wineworlds/nuxt-ipx-cache",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Disk cache with load limits in front of the IPX handler of @nuxt/image (single-flight, queue, 503/504, scheduled cleanup).",
   "author": {
     "name": "Kubilay Melnikov",
